@@ -1,114 +1,102 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <title>Hello from ViACTHowspace</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <style>
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      max-width: 800px;
-      margin: 2rem auto;
-      padding: 0 1rem;
-      line-height: 1.6;
-      color: #1f2933;
-    }
-    h1 {
-      color: #2563eb;
-      margin-bottom: 0.5rem;
-    }
-    p {
-      margin-bottom: 1rem;
-    }
-    ul {
-      list-style: none;
-      padding-left: 0;
-    }
-    li {
-      margin: 0.35rem 0;
-      word-break: break-all;
-      font-family: monospace;
-      font-size: 0.9rem;
-    }
-    a {
-      color: #2563eb;
-      text-decoration: none;
-    }
-    a:hover {
-      text-decoration: underline;
-    }
-    .loading {
-      color: #6b7280;
-      font-style: italic;
-    }
-    .error {
-      color: #b91c1c;
-      font-weight: 600;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vi-Act, modules de formation</title>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 760px; margin: 0 auto; padding: 40px 20px 80px; color: #1f2328; background: #fafafa; line-height: 1.5; }
+  h1 { font-size: 1.8rem; margin: 0 0 4px; }
+  p.sub { color: #59636e; margin: 0 0 32px; }
+  p.sub a { color: #2563eb; }
+  h2 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: .06em; color: #59636e; margin: 32px 0 10px; }
+  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  li a { display: block; padding: 12px 16px; background: #fff; border: 1px solid #e3e6ea; border-radius: 10px; color: #1f2328; text-decoration: none; }
+  li a:hover { border-color: #2563eb; }
+</style>
 </head>
 <body>
-  <h1>Hello 👋</h1>
-  <p>Here are the GitHub Pages URLs for the files in this repository (root folder):</p>
-
-  <p id="status" class="loading">Loading URLs...</p>
-  <ul id="url-list"></ul>
-
-  <script>
-    // Your GitHub Pages base URL
-    const baseUrl = "https://kevinlegalpro-afk.github.io/viact/";
-    // GitHub API for repo contents (root)
-    const owner = "kevinlegalpro-afk";
-    const repo  = "viact";
-    const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/`;
-
-    const statusEl = document.getElementById("status");
-    const listEl = document.getElementById("url-list");
-
-    fetch(apiUrl)
-      .then(response => {
-        if (!response.ok) {
-          throw new Error("GitHub API error: " + response.status);
-        }
-        return response.json();
-      })
-      .then(items => {
-        statusEl.textContent = "";
-
-        if (!Array.isArray(items) || items.length === 0) {
-          statusEl.textContent = "No items found in the repository root.";
-          return;
-        }
-
-        // Only files (ignore folders). If you want only .html, keep the endsWith(".html") filter.
-        const files = items.filter(item => item.type === "file" && item.name.endsWith(".html"));
-        // If you want ALL files, use instead:
-        // const files = items.filter(item => item.type === "file");
-
-        if (files.length === 0) {
-          statusEl.textContent = "No matching files found (e.g. .html in root).";
-          return;
-        }
-
-        files.forEach(item => {
-          const li = document.createElement("li");
-          const fullUrl = baseUrl + item.name; // -> https://guslow.github.io/ViACTHowspace/nameofthefile
-
-          const link = document.createElement("a");
-          link.href = fullUrl;
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-          link.textContent = fullUrl;
-
-          li.appendChild(link);
-          listEl.appendChild(li);
-        });
-      })
-      .catch(err => {
-        console.error(err);
-        statusEl.textContent = "Could not load URLs.";
-        statusEl.className = "error";
-      });
-  </script>
+<h1>Vi-Act</h1>
+<p class="sub">Modules et outils de formation. Les cours Pensa Studeo sont sur <a href="https://pensastudeo.github.io/courses/">pensastudeo.github.io/courses</a></p>
+<h2>Agendas</h2>
+<ul>
+  <li><a href="1-agendas/agenda-interactif.html">Agenda interactif Vi-Act</a></li>
+  <li><a href="1-agendas/agenda-formation.html">Agenda de formation interactif</a></li>
+</ul>
+<h2>Méthodologies</h2>
+<ul>
+  <li><a href="2-methodologies/boss-fight-methodologies.html">Boss Fight, quiz méthodologies</a></li>
+  <li><a href="2-methodologies/dynamiques-engagement.html">Dynamiques d&#x27;engagement et apprentissage</a></li>
+  <li><a href="2-methodologies/challenge-methodologies.html">Learning Methodologies Challenge</a></li>
+  <li><a href="2-methodologies/challenges-jour-1.html">Challenges Vi-Act</a></li>
+</ul>
+<h2>Engagement et bénévolat</h2>
+<ul>
+  <li><a href="3-engagement-benevole/progression-pedagogique.html">Youth Worker Training Module</a></li>
+  <li><a href="3-engagement-benevole/objectifs-apprentissage.html">Learning Objectives</a></li>
+  <li><a href="3-engagement-benevole/boussole-impact.html">La Boussole de l&#x27;Impact</a></li>
+  <li><a href="3-engagement-benevole/vie-benevole.html">Vie bénévole</a></li>
+  <li><a href="3-engagement-benevole/types-engagement.html">Types d&#x27;engagement</a></li>
+  <li><a href="3-engagement-benevole/quiz-benevolat.html">Quiz mondial du bénévolat</a></li>
+  <li><a href="3-engagement-benevole/types-apprentissage.html">Types d&#x27;apprentissage</a></li>
+</ul>
+<h2>Gestion de projet</h2>
+<ul>
+  <li><a href="4-gestion-projet/cadrage.html">Cadrer le projet et ses contraintes</a></li>
+  <li><a href="4-gestion-projet/structure-projet.html">Structure de projet standardisée</a></li>
+  <li><a href="4-gestion-projet/glossaire.html">Glossaire Youth Project</a></li>
+  <li><a href="4-gestion-projet/financement.html">Financement et exigences</a></li>
+  <li><a href="4-gestion-projet/budget-master-pro.html">YouthWork Budget Master Pro</a></li>
+  <li><a href="4-gestion-projet/budget-master-asso.html">Budget Master Asso</a></li>
+  <li><a href="4-gestion-projet/passeport-conformite.html">Compliance Passport</a></li>
+  <li><a href="4-gestion-projet/gantt.html">ProGantt Studio</a></li>
+  <li><a href="4-gestion-projet/frise-chronologique.html">Frise chronologique gestion de projet</a></li>
+</ul>
+<h2>Sécurité et inclusion</h2>
+<ul>
+  <li><a href="4-securite-inclusion/securite-en-ligne.html">Youth Data Protocol, sécurité en ligne</a></li>
+  <li><a href="4-securite-inclusion/securite-multidimensionnelle.html">La sécurité multidimensionnelle</a></li>
+  <li><a href="4-securite-inclusion/quiz-securite-inclusion.html">Quiz sécurité et inclusion</a></li>
+  <li><a href="4-securite-inclusion/discriminations.html">La discrimination</a></li>
+  <li><a href="4-securite-inclusion/generateur-cas-inclusion.html">Générateur d&#x27;études de cas, inclusion numérique</a></li>
+  <li><a href="4-securite-inclusion/questions-inclusives.html">Inclusion, l&#x27;art de la question</a></li>
+</ul>
+<h2>Animation de groupe</h2>
+<ul>
+  <li><a href="5-animation-groupe/culture.html">Culture</a></li>
+  <li><a href="5-animation-groupe/debrief.html">Debrief, guide de terrain</a></li>
+  <li><a href="5-animation-groupe/kit-thiagi.html">Comportements perturbateurs, kit Thiagi</a></li>
+  <li><a href="5-animation-groupe/dynamique-de-groupe.html">Dynamique de groupe</a></li>
+  <li><a href="5-animation-groupe/dynamique-de-groupe-b.html">Dynamique de groupe (version B)</a></li>
+  <li><a href="5-animation-groupe/roles-cooperatifs.html">Générateur de rôles coopératifs</a></li>
+</ul>
+<h2>Évaluation</h2>
+<ul>
+  <li><a href="6-evaluation/bonnes-pratiques.html">Générateur de bonnes pratiques</a></li>
+  <li><a href="6-evaluation/youthpass.html">Youthpass self-reflection</a></li>
+  <li><a href="6-evaluation/yocomo.html">Auto-évaluation YOCOMO</a></li>
+</ul>
+<h2>Outils</h2>
+<ul>
+  <li><a href="outils/persona-builder.html">Persona Builder</a></li>
+  <li><a href="outils/entretien-empathique.html">L&#x27;entretien empathique</a></li>
+  <li><a href="outils/mieux-connaitre-les-jeunes.html">Mieux connaître les jeunes</a></li>
+  <li><a href="outils/posture-pro.html">Posture Pro, travail social</a></li>
+  <li><a href="outils/salle-204.html">Salle 204, posture de formateur</a></li>
+  <li><a href="outils/coherence-cardiaque.html">Cohérence cardiaque</a></li>
+  <li><a href="outils/cafe-apprenant.html">Concepteur d&#x27;espace, le Café Apprenant</a></li>
+  <li><a href="outils/facilitraining.html">Facilitraining Rainbow Explorer</a></li>
+</ul>
+<h2>Tests</h2>
+<ul>
+  <li><a href="tests/dijon-decouverte.html">Dijon Découverte</a></li>
+  <li><a href="tests/module-tv.html">Module TV interactif</a></li>
+</ul>
+<h2>Perso</h2>
+<ul>
+  <li><a href="perso/voie-lycienne.html">Voie Lycienne, édition famille</a></li>
+  <li><a href="perso/voie-lycienne-carte.html">Voie Lycienne, édition famille (carte dessinée)</a></li>
+  <li><a href="perso/voie-lycienne-10-jours.html">Voie Lycienne, édition famille (10 jours)</a></li>
+</ul>
 </body>
 </html>
